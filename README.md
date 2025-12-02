@@ -59,7 +59,7 @@ Structured logging is implemented across the core operations to provide observab
 | Operation | Log File | Log Key / Metric Focus | Statuses Logged |
 |-----------|----------|------------------------|-----------------|
 | **Hold Creation** | `storage/logs/laravel.log` | `type: hold_created` or `type: fail_db_lock`<br>`duration_ms`: Latency of the locked transaction. | ⚠️ Warning: Logged if `duration_ms > 500ms` (potential contention). |
-| **Oversell Block** | `storage/logs/laravel.log` | `type: fail_oversell` | ⚠️ Warning: Logged when `available_stock` check fails due to concurrent access. |
+| **Oversell Block** | `storage/logs/laravel.log` | `type: fail_oversell` | ⚠️ Warning: Logged when `stock` check fails due to concurrent access. |
 | **Webhook Processing** | `storage/logs/laravel.log` | `type: webhook_processed` (in controller) | `paid`: Successful payment recorded.<br>`canceled`: Payment failure, stock released. |
 | **Webhook Deduplication** | `storage/logs/laravel.log` | `type: webhook_deduped_key` / `webhook_deduped_status` | Info: Logged when a duplicate is blocked by either the unique index (key) or the order status (status). |
 | **Hold Cleanup** | `storage/logs/laravel.log` | `type: hold_released` | Info: Logged for every hold that is successfully moved from `active` to `expired` by the command. |
